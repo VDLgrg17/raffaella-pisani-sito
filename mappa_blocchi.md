@@ -3,8 +3,8 @@
 **Fonte di verità per la numerazione project-wide univoca.**
 
 Protocollo: `blocchi-f-operativo` con sorveglianza `blocchi-f-vedetta`
-Aggiornamento: 2026-10-20
-Versione: 6.13
+Aggiornamento: 2026-12-03
+Versione: 6.14
 
 ## Stato del progetto
 
@@ -16,44 +16,44 @@ La geometria laterale è predisposta su nove spazi, con fotografia e contenuto s
 
 | Blocco | File | Righe | Responsabilità | Dipende da | Status | Last modified |
 |---|---|---:|---|---|---|---|
-| F0 | `index.html` | 1–77 | Metadati, canonical, Open Graph, entità Schema.org, font, manifest e impostazioni PWA | nessuno | STABLE | 2026-10-19 |
-| F1 | `index.html` | 78–155 | Reset, variabili e tipografia globale | F0 | STABLE | 2026-09-03 |
-| F2 | `index.html` | 156–198 | Stile della navigazione desktop | F1 | STABLE | 2026-07-31 |
-| F2b | `index.html` | 199–261 | Stile della navigazione mobile e hamburger | F1, F2 | STABLE | 2026-07-31 |
-| F3 | `index.html` | 262–481 | Stile della Hero e del titolo progetto | F1 | STABLE | 2026-10-06 |
-| F4 | `index.html` | 482–530 | Stile della sezione Chi sono e fotografia strutturale desktop | F1, F3, F7b, F10b | STABLE | 2026-10-06 |
-| F5 | `index.html` | 531–603 | Stile della sezione Visione e fotografia strutturale desktop | F1, F3, F7b, F10b | STABLE | 2026-10-06 |
-| F6 | `index.html` | 604–996 | Stile Servizi, compattazione della fascia integrata e regole strutturali circoscritte per Referenze e Community, incluso layout originale, CUT inferiore Referenze, inversione desktop delle colonne Referenze e Community, CUT inferiore desktop Servizi, micro-taglio fotografico e filo dorato inferiore | F1, F3, F7b, F10b | STABLE | 2026-10-07 |
-| F8 | `index.html` | 997–1282 | Stile della sezione Contatti, dell’icona Facebook, del riquadro aforisma, della disclosure della traduzione e del richiamo privacy | F1 | STABLE | 2026-10-20 |
-| F7 | `index.html` | 1204–1316 | Stile della sezione Collaborazioni | F1 | STABLE | 2026-07-31 |
-| F7-ext | `index.html` | 1243–1316 | Stile di testimonianze e Community | F1 | STABLE | 2026-07-31 |
-| F7b | `index.html` | 1317–1394 | Stile della galleria fotografica, geometria laterale e fotogramma integrale | F1 | STABLE | 2026-09-18 |
-| F9 | `index.html` | 1474–1503 | Stile del footer e del collegamento privacy | F1 | STABLE | 2026-10-20 |
-| F10 | `index.html` | 1425–1440 | Regole responsive e animazione fade-in | F1, F2–F9 | STABLE | 2026-07-31 |
-| F10b | `index.html` | 1441–1578 | Ordine mobile della hero e geometria laterale | F3, F4, F7b, F10 | STABLE | 2026-09-03 |
-| F20 | `index.html` | 1579–1632 | Stile della barra azioni PWA | F1, F10 | STABLE | 2026-09-02 |
-| F21 | `index.html` | 1633–1843 | Stile delle modali PWA | F1, F20 | STABLE | 2026-09-03 |
-| F21b | `index.html` | 1844–1897 | CTA e visibilità delle testimonianze Community | F1, F7-ext | STABLE | 2026-10-07 |
-| F72 | `index.html` | 1898–1983 | Stile della sezione Modalità di collaborazione | F1, F3, F10 | STABLE | 2026-09-03 |
-| F11 | `index.html` | 2063–2098 | Markup del menu desktop e mobile | F2, F2b, F25 | STABLE | 2026-09-02 |
-| F12 | `index.html` | 2099–2128 | Markup della Hero e del titolo progetto | F3, F10b | STABLE | 2026-10-06 |
-| F13 | `index.html` | 2129–2190 | Markup della sezione Chi sono, aforisma editoriale, traduzione attivabile e dimensioni riservate della fotografia lazy | F3, F4, F7b, F8, F10b, F19 | STABLE | 2026-10-20 |
-| F14 | `index.html` | 2191–2226 | Markup della sezione Visione e dimensioni riservate della fotografia lazy | F3, F5, F7b, F10b, F19 | STABLE | 2026-10-20 |
-| F15 | `index.html` | 2227–2428 | Markup Servizi con fascia continua, accordion integrati nel pannello testuale, fotografia strutturale e dimensioni riservate dell’immagine lazy | F3, F6, F7b, F10b, F19, F24 | STABLE | 2026-10-20 |
-| F73 | `index.html` | 2429–2464 | Markup della sezione Modalità di collaborazione | F3, F10, F17, F19, F72 | STABLE | 2026-09-02 |
-| F16 | `index.html` | 2465–2501 | Pannello Referenze con titolo, genesi, lista originale delle collaborazioni, foto a destra sul desktop e dimensioni riservate dell’immagine lazy | F3, F6, F7b, F10b, F19 | STABLE | 2026-10-20 |
-| F26 | `index.html` | 2502–2633 | Community olfattiva, fotografia strutturale a sinistra sul desktop, CTA Contatti, testimonianze personali nascoste e dimensioni riservate dell’immagine lazy | F3, F6, F7-ext, F7b, F10b, F17, F19, F21b | STABLE | 2026-10-20 |
-| F17 | `index.html` | 2634–2702 | Markup della sezione Contatti, casella professionale pubblica, consenso marketing facoltativo e collegamento Facebook diretto | F7b, F8, F10b | STABLE | 2026-10-20 |
-| F18 | `index.html` | 2703–2716 | Markup del footer con dati fiscali ufficiali e collegamento privacy | F9, F10 | STABLE | 2026-10-20 |
-| F19 | `index.html` | 2717–2729 | Osservatore delle animazioni fade-in | F10 | STABLE | 2026-07-31 |
-| F22 | `index.html` | 2730–2741 | Registrazione del service worker | F28, F29 | STABLE | 2026-09-02 |
-| F23 | `index.html` | 2742–2802 | Markup della barra e delle modali PWA | F20, F21, F27, F28 | STABLE | 2026-09-02 |
-| F24 | `index.html` | 2803–2828 | Comportamento degli accordion Servizi | F6, F15 | STABLE | 2026-09-03 |
-| F25 | `index.html` | 2829–2857 | Comportamento del menu hamburger | F2b, F11 | STABLE | 2026-09-02 |
+| F0 | `index.html` | 1–281 | Metadati, canonical, Open Graph, entità Schema.org, font, manifest e impostazioni PWA | nessuno | STABLE | 2026-12-03 |
+| F1 | `index.html` | 282–354 | Reset, variabili e tipografia globale | F0 | STABLE | 2026-12-03 |
+| F2 | `index.html` | 355–397 | Stile della navigazione desktop | F1 | STABLE | 2026-07-31 |
+| F2b | `index.html` | 398–460 | Stile della navigazione mobile e hamburger | F1, F2 | STABLE | 2026-07-31 |
+| F3 | `index.html` | 461–681 | Stile della Hero e del titolo progetto | F1 | STABLE | 2026-12-03 |
+| F4 | `index.html` | 682–730 | Stile della sezione Chi sono e fotografia strutturale desktop | F1, F3, F7b, F10b | STABLE | 2026-10-06 |
+| F5 | `index.html` | 731–804 | Stile della sezione Visione e fotografia strutturale desktop | F1, F3, F7b, F10b | STABLE | 2026-12-03 |
+| F6 | `index.html` | 805–1198 | Stile Servizi, compattazione della fascia integrata e regole strutturali circoscritte per Referenze e Community, incluso layout originale, CUT inferiore Referenze, inversione desktop delle colonne Referenze e Community, CUT inferiore desktop Servizi, micro-taglio fotografico e filo dorato inferiore | F1, F3, F7b, F10b | STABLE | 2026-12-03 |
+| F8 | `index.html` | 1199–1485 | Stile della sezione Contatti, dell’icona Facebook, del riquadro aforisma, della disclosure della traduzione e del richiamo privacy | F1 | STABLE | 2026-12-03 |
+| F7 | `index.html` | 1486–1524 | Stile della sezione Collaborazioni | F1 | STABLE | 2026-07-31 |
+| F7-ext | `index.html` | 1525–1598 | Stile di testimonianze e Community | F1 | STABLE | 2026-07-31 |
+| F7b | `index.html` | 1599–1676 | Stile della galleria fotografica, geometria laterale e fotogramma integrale | F1 | STABLE | 2026-09-18 |
+| F9 | `index.html` | 1677–1706 | Stile del footer e del collegamento privacy | F1 | STABLE | 2026-10-20 |
+| F10 | `index.html` | 1707–1722 | Regole responsive e animazione fade-in | F1, F2–F9 | STABLE | 2026-07-31 |
+| F10b | `index.html` | 1723–1860 | Ordine mobile della hero e geometria laterale | F3, F4, F7b, F10 | STABLE | 2026-09-03 |
+| F20 | `index.html` | 1861–1914 | Stile della barra azioni PWA | F1, F10 | STABLE | 2026-09-02 |
+| F21 | `index.html` | 1915–2125 | Stile delle modali PWA | F1, F20 | STABLE | 2026-09-03 |
+| F21b | `index.html` | 2126–2179 | CTA e visibilità delle testimonianze Community | F1, F7-ext | STABLE | 2026-10-07 |
+| F72 | `index.html` | 2180–2265 | Stile della sezione Modalità di collaborazione | F1, F3, F10 | STABLE | 2026-09-03 |
+| F11 | `index.html` | 2266–2301 | Markup del menu desktop e mobile | F2, F2b, F25 | STABLE | 2026-09-02 |
+| F12 | `index.html` | 2302–2331 | Markup della Hero e del titolo progetto | F3, F10b | STABLE | 2026-10-06 |
+| F13 | `index.html` | 2332–2393 | Markup della sezione Chi sono, aforisma editoriale, traduzione attivabile e dimensioni riservate della fotografia lazy | F3, F4, F7b, F8, F10b, F19 | STABLE | 2026-10-20 |
+| F14 | `index.html` | 2394–2429 | Markup della sezione Visione e dimensioni riservate della fotografia lazy | F3, F5, F7b, F10b, F19 | STABLE | 2026-10-20 |
+| F15 | `index.html` | 2430–2631 | Markup Servizi con fascia continua, accordion integrati nel pannello testuale, fotografia strutturale e dimensioni riservate dell’immagine lazy | F3, F6, F7b, F10b, F19, F24 | STABLE | 2026-10-20 |
+| F73 | `index.html` | 2632–2667 | Markup della sezione Modalità di collaborazione | F3, F10, F17, F19, F72 | STABLE | 2026-09-02 |
+| F16 | `index.html` | 2668–2704 | Pannello Referenze con titolo, genesi, lista originale delle collaborazioni, foto a destra sul desktop e dimensioni riservate dell’immagine lazy | F3, F6, F7b, F10b, F19 | STABLE | 2026-10-20 |
+| F26 | `index.html` | 2705–2836 | Community olfattiva, fotografia strutturale a sinistra sul desktop, CTA Contatti, testimonianze personali nascoste e dimensioni riservate dell’immagine lazy | F3, F6, F7-ext, F7b, F10b, F17, F19, F21b | STABLE | 2026-10-20 |
+| F17 | `index.html` | 2837–2905 | Markup della sezione Contatti, casella professionale pubblica, consenso marketing facoltativo e collegamento Facebook diretto | F7b, F8, F10b | STABLE | 2026-10-20 |
+| F18 | `index.html` | 2906–2919 | Markup del footer con dati fiscali ufficiali e collegamento privacy | F9, F10 | STABLE | 2026-10-20 |
+| F19 | `index.html` | 2920–2932 | Osservatore delle animazioni fade-in | F10 | STABLE | 2026-07-31 |
+| F22 | `index.html` | 2933–2944 | Registrazione del service worker | F28, F29 | STABLE | 2026-09-02 |
+| F23 | `index.html` | 2945–3006 | Markup della barra e delle modali PWA | F20, F21, F27, F28 | STABLE | 2026-12-03 |
+| F24 | `index.html` | 3007–3032 | Comportamento degli accordion Servizi | F6, F15 | STABLE | 2026-09-03 |
+| F25 | `index.html` | 3033–3061 | Comportamento del menu hamburger | F2b, F11 | STABLE | 2026-09-02 |
 | F27 | `pwa-action-bar.js` | 1–145 | Logica della barra azioni e delle modali PWA | F20, F21, F23, F29 | STABLE | 2026-09-02 |
 | F27.1 | `pwa-action-bar.js` | 77–103 | Ascolto degli aggiornamenti del service worker | F27, F29 | STABLE | 2026-09-02 |
 | F28 | `manifest.json` | 1–118 | Identità, icone, schermate e scorciatoie PWA | F0, F13, F15, F17 | STABLE | 2026-09-02 |
-| F29 | `sw.js` | 1–105 | Cache, aggiornamento e fallback offline | F28 | STABLE | 2026-09-02 |
+| F29 | `sw.js` | 1–105 | Cache, aggiornamento e fallback offline | F28 | STABLE | 2026-12-03 |
 | F29.1 | `sw.js` | 15–29 | Installazione e precache | F29 | STABLE | 2026-09-02 |
 | F29.2 | `sw.js` | 31–64 | Attivazione e pulizia delle cache | F29 | STABLE | 2026-09-02 |
 | F29.3 | `sw.js` | 66–97 | Recupero network-first e fallback cache | F29 | STABLE | 2026-09-02 |
@@ -187,3 +187,13 @@ F65 → F66-F71
 4. I soli blocchi autorizzati passano a `WIP` durante l’intervento.
 5. Gli header e la mappa devono essere aggiornati dopo la verifica.
 6. Un blocco diventa `STABLE` soltanto dopo il controllo dell’intera catena d’impatto.
+
+## Ottimizzazione caricamento del 3 dicembre 2026
+
+Intervento circoscritto a F0, F1, F3, F5, F6, F8, F23 e al numero di versione F29. I quattro sfondi effettivi sono serviti in WebP con nomi derivati dall’hash, mantenendo dimensioni, ritagli CSS e file PNG originali. Il peso complessivo passa da 15.395.507 a 1.141.964 byte. I font WOFF2 locali conservano famiglie, pesi, corsivi e caratteri latini e latino-estesi; le licenze rimangono in assets/fonts. F0 mantiene inline le dichiarazioni font-display swap e anticipa i due font iniziali e le immagini Hero. F1 mostra il body subito, senza la sola animazione globale; F10/F19 rimangono invariati. F23 usa defer soltanto per lo script esterno PWA. La strategia di fetch F29 resta network-first con i contratti originari; cambia soltanto la versione cache a 3.
+
+| Blocco | File | Responsabilità | Dipende da | Status | Last modified |
+|---|---|---|---|---|---|
+| F79 | `_headers` | Cache HTTP lunga soltanto per font e sfondi locali con hash; SW sempre rivalidato | F0, F3, F5, F6, F8, F29 | STABLE | 2026-12-03 |
+
+Dipendenze trasversali verificate: sfondo verde condiviso F5/F8; texture tipografica F8/F13; Space Mono F0/F21; corpo globale F1 e tutti i discendenti visivi; SVG Hero F12 con viewBox invariato; dimensioni fotografie lazy e ancore F13–F17/F26; ordine di avvio F23/F24/F25/F27; aggiornamento PWA F22/F27.1/F29. Nessuna modifica a testi, moduli, recapiti, consenso, metadati, dati strutturati o geometria. Le altre pagine conservano i propri font e i riferimenti ai PNG originali, quindi non ricevono cambiamenti visuali indiretti.

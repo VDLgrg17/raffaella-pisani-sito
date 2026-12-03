@@ -1,4 +1,4 @@
-<!-- [F0] Meta, canonical, dati strutturati, font, :root, reset globale | Status: STABLE | Last modified: 2026-10-19 -->
+<!-- [F0] Meta, canonical, dati strutturati, font, :root, reset globale | Status: STABLE | Last modified: 2026-12-03 -->
 <!DOCTYPE html>
 <html lang="it">
 <head>
@@ -71,13 +71,217 @@
 <meta name="msapplication-config" content="none">
 <meta name="msapplication-TileColor" content="#1B5E4B">
 <meta name="msapplication-TileImage" content="/assets/icons/icon-144x144.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<!-- [215] Anticipa i due font iniziali locali senza connessioni a fornitori esterni. -->
+<link rel="preload" href="/assets/fonts/inter-3100e775e861.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorantgaramond-d80df8ff5aec.woff2" as="font" type="font/woff2" crossorigin>
+<!-- [216] Dà priorità alla fotografia Hero preservando il ritaglio SVG esistente. -->
+<link rel="preload" href="/assets/raffaella-hero.webp" as="image" type="image/webp" fetchpriority="high">
+<!-- [217] Scopre subito lo sfondo Hero leggero senza attendere la lettura del CSS. -->
+<link rel="preload" href="/assets/optimized/profumo-sfondo-verde-hero-b608a3431aab.webp" as="image" type="image/webp">
 <style>
+  /* [218] Mantiene famiglie, pesi, corsivi e font-display swap usando file WOFF2 locali. */
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-cd5bf126b2c8.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-6f2f5c3b1abc.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-cd5bf126b2c8.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-6f2f5c3b1abc.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-cd5bf126b2c8.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-6f2f5c3b1abc.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-cfa9a397d86f.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-d80df8ff5aec.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-cfa9a397d86f.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-d80df8ff5aec.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-cfa9a397d86f.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/cormorantgaramond-d80df8ff5aec.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/assets/fonts/inter-34b9c504cab7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(/assets/fonts/inter-3100e775e861.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/inter-34b9c504cab7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/inter-3100e775e861.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/inter-34b9c504cab7.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/assets/fonts/inter-3100e775e861.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/spacemono-44ad50c760fa.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/spacemono-fb4a81a2d0a8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/spacemono-52edd9a8959e.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/spacemono-2d46bd159b53.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
   /* +--------------------------------------------------+
    | [F1] - Reset, variabili colore, tipografia base    |
    | Dipende da: F0                                      |
-   | Status: STABLE | Last modified: 2026-09-03      |
+   | Status: STABLE | Last modified: 2026-12-03      |
    +--------------------------------------------------+ */
   :root {
     --carta:        #D8D2C8;
@@ -144,12 +348,7 @@
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
   text-align: justify;
-  opacity: 0;
-  animation: pageReveal 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
-  }
-  @keyframes pageReveal {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    /* [219] Mostra immediatamente la pagina senza alterare le animazioni delle singole sezioni. */
   }
 
   /* +--------------------------------------------------+
@@ -261,7 +460,7 @@
   /* +--------------------------------------------------+
    | [F3] - CSS Hero — layout split, foto, testo        |
    | Dipende da: F1                                      |
-   | Status: STABLE | Last modified: 2026-10-06      |
+   | Status: STABLE | Last modified: 2026-12-03      |
    +--------------------------------------------------+ */
   /* HERO — foto 65% + blocco testo tortora 35% */
   #hero {
@@ -296,7 +495,8 @@
 
   .hero-testo {
     flex: 0 0 38%;
-    background: url('assets/profumo-sfondo-verde-hero.png') center center / cover no-repeat;
+    /* [220] Usa lo stesso sfondo Hero in WebP senza modificarne scala o posizione. */
+    background: url('assets/optimized/profumo-sfondo-verde-hero-b608a3431aab.webp') center center / cover no-repeat;
     padding: 36px 28px 40px;
     display: flex;
     flex-direction: column;
@@ -530,11 +730,12 @@
   /* +--------------------------------------------------+
    | [F5] - CSS Visione — tre valori, card              |
    | Dipende da: F1, F3, F7b, F10b                      |
-   | Status: STABLE | Last modified: 2026-10-06         |
+   | Status: STABLE | Last modified: 2026-12-03         |
    +--------------------------------------------------+ */
   /* VISIONE */
   #visione { background: var(--smeraldo); }
-  #visione { background: url('assets/profumo-sfondo-verde.png') center center / cover no-repeat; }
+  /* [221] Alleggerisce lo sfondo verde condiviso con Contatti mantenendo tutte le regole CSS. */
+  #visione { background: url('assets/optimized/profumo-sfondo-verde-e39a1c9df1b4.webp') center center / cover no-repeat; }
   /* [38] Porta al bianco pieno i testi chiari della Visione. */
   #visione .section-title { color: #ffffff; }
   #visione .section-eyebrow { color: #ffffff; }
@@ -603,11 +804,12 @@
   /* +--------------------------------------------------+
     | [F6] - CSS Servizi — introduzione e sei aree       |
     | Dipende da: F1, F3, F7b, F10b                      |
-   | Status: STABLE | Last modified: 2026-10-07         |
+   | Status: STABLE | Last modified: 2026-12-03         |
    +--------------------------------------------------+ */
   /* SERVIZI */
   #servizi {
-    background: url('assets/blocchi-terracotta.png') center 30% / 100% auto no-repeat;
+    /* [222] Conserva lo sfondo Servizi e il relativo overlay con un file WebP leggero. */
+    background: url('assets/optimized/blocchi-terracotta-5078a540b1cd.webp') center 30% / 100% auto no-repeat;
     position: relative;
     overflow: hidden;
     /* [153] Elimina il margine superiore della sezione affinché la fascia inizi al suo bordo. */
@@ -996,7 +1198,7 @@
   /* +--------------------------------------------------+
    | [F8] - CSS Contatti e aforisma — form, consenso, CTA|
    | Dipende da: F1                                      |
-   | Status: STABLE | Last modified: 2026-10-20         |
+   | Status: STABLE | Last modified: 2026-12-03         |
    +--------------------------------------------------+ */
   /* [F_AFORISMA] Blocco contenuto provvisorio */
   .aforisma-chanel {
@@ -1009,13 +1211,14 @@
   }
   /* [31] Mantiene centrato il solo contenuto provvisorio in attesa della frase definitiva. */
   .aforisma-placeholder { margin-bottom: 0; }
+  /* [223] Mantiene la texture del testo con trasparenza conservata in WebP. */
   .aforisma-testo {
     font-family: 'Cormorant Garamond', serif;
     font-style: italic;
     font-weight: 600;
     font-size: clamp(1.6rem, 3.5vw, 2.6rem);
     color: var(--smeraldo);
-    background: url('assets/texture-verde.png') center center / cover;
+    background: url('assets/optimized/texture-verde-a53ca8602ed9.webp') center center / cover;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -1033,7 +1236,7 @@
     letter-spacing: 0.15em;
     text-transform: uppercase;
     color: var(--smeraldo);
-    background: url('assets/texture-verde.png') center center / cover;
+    background: url('assets/optimized/texture-verde-a53ca8602ed9.webp') center center / cover;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -1081,7 +1284,7 @@
 
   /* CONTATTI */
   #contatti { background: var(--smeraldo); }
-  #contatti { background: url('assets/profumo-sfondo-verde.png') center center / cover no-repeat; }
+  #contatti { background: url('assets/optimized/profumo-sfondo-verde-e39a1c9df1b4.webp') center center / cover no-repeat; }
   /* [40] Uniforma al bianco pieno tutti i testi chiari dei Contatti. */
   #contatti .section-title { color: #ffffff; }
   #contatti .section-eyebrow { color: #ffffff; }
@@ -2741,7 +2944,7 @@ if ('serviceWorker' in navigator) {
 <!-- +--------------------------------------------------+
      | [F23] - Markup Barra Azioni e modali PWA           |
      | Dipende da: F20, F21, F27, F28                     |
-     | Status: STABLE | Last modified: 2026-09-02        |
+     | Status: STABLE | Last modified: 2026-12-03        |
      +--------------------------------------------------+ -->
 
 <!-- Barra azioni fissa in basso -->
@@ -2799,7 +3002,8 @@ if ('serviceWorker' in navigator) {
 </div>
 
 <!-- Collegamento al blocco F27 — logica esterna della barra PWA -->
-<script src="pwa-action-bar.js"></script>
+<!-- [224] Scarica la logica PWA senza bloccare il parsing e la esegue prima di DOMContentLoaded. -->
+<script src="pwa-action-bar.js" defer></script>
 <!-- [F24] - Script accordion Servizi | Dipende da: F6, F15 | Status: STABLE | Last modified: 2026-09-03 -->
 <script>
 /* [93] Sincronizza classe, attributo accessibile e visibilità di ogni accordion. */

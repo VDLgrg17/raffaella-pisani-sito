@@ -1,0 +1,8 @@
+# [F79] Cache HTTP degli asset con hash | Dipende da: F0, F3, F5, F6, F8 | Status: STABLE | Last modified: 2026-12-03
+# [226] Mantiene riutilizzabili gli asset immutabili senza rendere obsoleti HTML, privacy o service worker.
+/assets/optimized/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/sw.js
+  Cache-Control: no-cache

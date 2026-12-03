@@ -1,8 +1,9 @@
-// [F29] - Service Worker | Dipende da: F28 | Status: STABLE | Last modified: 2026-09-02
-// Versione: 2 (incrementare ad ogni deploy importante)
+// [F29] - Service Worker | Dipende da: F28 | Status: STABLE | Last modified: 2026-12-03
+// Versione: 3 (incrementare ad ogni deploy importante)
 // Responsabilità: Caching offline, invalidazione cache stale, notifica aggiornamenti
 
-const CACHE_VERSION = '2';
+// [225] Invalida le risorse della versione precedente dopo il deploy prestazioni.
+const CACHE_VERSION = '3';
 const CACHE_NAME = `raffaella-pisani-v${CACHE_VERSION}`;
 const ASSETS_TO_CACHE = [
   '/',

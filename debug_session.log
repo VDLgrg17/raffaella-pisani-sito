@@ -2411,3 +2411,61 @@ L’esito della validazione è approvato.
 Claude conferma che la causa del primo tocco errato è la mancanza delle dimensioni intrinseche nelle cinque fotografie con caricamento differito. L’aggiunta di width e height reali riserva il rapporto di forma prima del caricamento e mantiene stabile l’ancora Contatti.
 
 Claude conferma inoltre che il CSS width al cento per cento e height automatico conserva il comportamento responsivo su ogni breakpoint. Menu hamburger, immagini, form Netlify e PWA non presentano regressioni identificabili, mentre il commit può procedere senza correzioni bloccanti.
+
+[OTTIMIZZAZIONE 2026-12-03] — sfondi, font locali, avvio immediato
+Vedetta: chiusura ricorsiva completata; DOM e contratti invariati. PNG originali conservati. Sfondi da15395507 a1141964byte (-92.58%). Test Chromium mobile, desktop e WebKit mobile superati. Nessun invio reale del form. Snapshot JS PASS.
+Validatore: Claude Sonnet 4.6
+APPROVATO
+
+**Motivazione sintetica**
+
+Il codice fa quello che ci si aspetta e non introduce regressioni rispetto alla baseline dichiarata.
+
+---
+
+**1. Il codice fa quello che ci si aspetta?**
+
+Sì.
+
+- **Font locali WOFF2**: le `@font-face` replicano fedelmente la struttura Google Fonts (famiglie, pesi 300/400/500/600/700, italic, subset latin + latin-ext). I due preload puntano ai file latin corretti (`inter-3100e775e861`, `cormorantgaramond-d80df8ff5aec`). Nessuna connessione esterna residua in `index.html`.
+- **WebP sfondi**: i quattro `background-image` e il preload Hero puntano a percorsi `/assets/optimized/*` con hash nel nome. Il CSS originale è preservato (posizione, dimensione, overlay).
+- **Preload Hero foto**: `fetchpriority="high"` sulla WebP Hero; il preload dello sfondo Hero è presente. Il body non ha `visibility:hidden` né `opacity:0` globale, quindi è visibile immediatamente.
+- **SW versione 3**: `CACHE_VERSION = '3'`, pulizia cache precedenti corretta, `skipWaiting` + `clients.claim()` nella sequenza giusta.
+- **`_headers`**: cache lunga solo su `/assets/optimized/*` e `/assets/fonts/*` (entrambi con hash), `no-cache` su `sw.js`, HTML non menzionato (eredita il default Netlify, che è corretto).
+- **Form Netlify**: `data-netlify="true"`, `name="contatti"`, hidden `form-name`, `action="/grazie.html"`, campi con `id`/`name`/`required` coerenti. Nessuna regressione.
+- **Accordion**: `toggleArea` + `setAreaState` + chiusura click esterno funzionano; `aria-expanded` sincronizzato.
+- **Menu hamburger**: logica open/close + chiusura su click link corretta.
+- **PWA script**: `defer` su `pwa-action-bar.js` — il defer garantisce esecuzione dopo il parsing HTML ma prima di `DOMContentLoaded`; la registrazione SW usa `window.addEventListener('load', …)` che è il pattern corretto e non blocca il rendering.
+- **Schema.org**: Person e Organization con tutti i campi dichiarati, nessuna modifica rispetto alla baseline.
+
+---
+
+**2. Errori logici evidenti?**
+
+Nessuno che costituisca regressione introdotta da questa modifica.
+
+Osservazione non bloccante (preesistente, segnalata per completezza): i file `cormorantgaramond-cd5bf126b2c8.woff2` e `cormorantgaramond-cfa9a397d86f.woff2` sono usati rispettivamente per italic e normal in tutti i pesi, ma il preload anticipa solo il file normal-300 latin. Se il browser carica prima un peso italic, il file non è precaricato. Questo era già il comportamento prima della modifica e non è una regressione.
+
+---
+
+**3. Può rompere qualcosa che funzionava?**
+
+No. Le modifiche sono additive o sostitutive di risorse esterne con equivalenti locali:
+
+- Rimozione `<link>` Google Fonts → sostituita da `@font-face` inline con file identici. Nessun FOUT aggiuntivo rispetto a prima (anzi, eliminata la latenza DNS/TCP esterna).
+- Sostituzione PNG → WebP: il CSS mantiene identici `background-size`, `background-position`, overlay. I browser che non supportano WebP (IE11, Safari < 14) non sono target dichiarato di un sito PWA 2026.
+- `CACHE_VERSION 2→3`: la pulizia delle cache vecchie è corretta; il filtro `!key.includes('v3')` elimina `v1`, `v2` e qualsiasi cache senza versione.
+- `defer` su `pwa-action-bar.js`: non cambia il comportamento funzionale rispetto a uno script in fondo al body senza attributi, ma non blocca il parser.
+
+---
+
+**4. Correzioni indispensabili?**
+
+Nessuna.
+
+---
+
+**5. Pattern di errore ricorrente nei log?**
+
+I log mostrano esclusivamente `HTTPError` su chiamate API esterne (Claude, GPT, Gemini, Grok, o3-mini) avvenute nello stesso secondo del deploy. Non sono errori del codice in esame: sono timeout/errori di rete del sistema di validazione automatica, non correlati al comportamento di `index.html`, `sw.js` o `_headers`.
+---
