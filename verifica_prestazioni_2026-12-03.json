@@ -1,0 +1,80 @@
+{
+  "timestamp": "2026-12-03T17:25:57.966140+00:00",
+  "url": "https://www.raffaella-pisani-sensidistrati.it/",
+  "checkpoint_code": "120cdf185ec19973fc5933a9841fad9760aecc3c",
+  "measurements": "Due esecuzioni Lighthouse mobile sul dominio pubblico, stessa configurazione standard; risultati di laboratorio, non misura del dispositivo fisico utente.",
+  "before": {
+    "performance_score": 56.99999999999999,
+    "first-contentful-paint": 4496.303,
+    "largest-contentful-paint": 11751.073,
+    "total-blocking-time": 0,
+    "cumulative-layout-shift": 0
+  },
+  "after": {
+    "performance_score": 64.0,
+    "first-contentful-paint": 2598.7585,
+    "largest-contentful-paint": 7421.7585,
+    "total-blocking-time": 32,
+    "cumulative-layout-shift": 0
+  },
+  "backgrounds_before_bytes": 15395507,
+  "backgrounds_after_bytes": 1141964,
+  "production_tests": [
+    {
+      "test": "DOM, testi, foto, SVG, moduli, link e dati strutturati invariati",
+      "pass": true
+    },
+    {
+      "test": "chromium-mobile",
+      "pass": true,
+      "timing": {
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 3928
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 3928
+          }
+        ],
+        "bytes": 2195629,
+        "externalRequests": []
+      }
+    },
+    {
+      "test": "chromium-desktop",
+      "pass": true,
+      "timing": {
+        "paint": [
+          {
+            "name": "first-paint",
+            "ms": 3628
+          },
+          {
+            "name": "first-contentful-paint",
+            "ms": 3628
+          }
+        ],
+        "bytes": 2212140,
+        "externalRequests": []
+      }
+    },
+    {
+      "test": "webkit-mobile",
+      "pass": true,
+      "timing": {
+        "paint": [
+          {
+            "name": "first-contentful-paint",
+            "ms": 3215
+          }
+        ],
+        "bytes": 1444799,
+        "externalRequests": []
+      }
+    }
+  ],
+  "external_validator": "Claude Sonnet 4.6 — APPROVATO",
+  "limitations": "Nessun invio reale del modulo; pulsante installazione nascosto dal browser mobile anche nella baseline: listener verificato programmaticamente; modale verificata con click su desktop."
+}

@@ -2469,3 +2469,6 @@ Nessuna.
 
 I log mostrano esclusivamente `HTTPError` su chiamate API esterne (Claude, GPT, Gemini, Grok, o3-mini) avvenute nello stesso secondo del deploy. Non sono errori del codice in esame: sono timeout/errori di rete del sistema di validazione automatica, non correlati al comportamento di `index.html`, `sw.js` o `_headers`.
 ---
+
+[PRODUZIONE VERIFICATA 2026-12-03] — checkpoint120cdf1
+Tutti gli asset nuovi corrispondono ai byte del repository e hanno cache immutable; SW v3. Test Chromium mobile, desktop e WebKit mobile superati sul dominio pubblico. Lighthouse mobile FCP4.5->2.6s, LCP11.8->7.4s, CLS0, TBT30ms. Misure simulate: non promessa sui tempi di ogni connessione. Nessuna richiesta esterna per font e risorse della home.
